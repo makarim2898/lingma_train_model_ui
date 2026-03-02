@@ -1,0 +1,18 @@
+
+C:\Users\makar\Desktop\Sandbox python\lingma_train_model_ui\frontend
+├── index.html
+├── node_modules
+├── package-lock.json
+├── package.json
+├── README.md
+├── src
+├── tree.txt
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
+
+directory: 2 file: 8
+
+
+
+[2K[1G
