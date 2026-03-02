@@ -5,7 +5,7 @@
       <CCol>
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <router-link to="/history" class="btn btn-sm btn-outline-secondary me-2">
+            <router-link to="/history" class="btn btn-sm btn-outline-primary me-2">
               <CIcon :icon="cilArrowLeft" class="me-1" />
               Back to History
             </router-link>
@@ -115,9 +115,9 @@
       <CRow class="g-4 mb-4">
         <CCol lg="6">
           <CCard>
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <h6 class="mb-0">
-                <CIcon :icon="cilTag" class="me-2 text-primary" />
+                <CIcon :icon="cilTag" class="me-2" style="color: #6366f1;" />
                 Performance Metrics
               </h6>
             </CCardHeader>
@@ -165,9 +165,9 @@
 
         <CCol lg="6">
           <CCard>
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <h6 class="mb-0">
-                <CIcon :icon="cilSettings" class="me-2 text-purple" />
+                <CIcon :icon="cilSettings" class="me-2" style="color: #a855f7;" />
                 Configuration
               </h6>
             </CCardHeader>
@@ -210,9 +210,9 @@
       <CRow class="g-4 mb-4">
         <CCol lg="8">
           <CCard>
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <h6 class="mb-0">
-                <CIcon :icon="cilChartLine" class="me-2 text-success" />
+                <CIcon :icon="cilChartLine" class="me-2" style="color: #10b981;" />
                 Training Curves
               </h6>
             </CCardHeader>
@@ -231,9 +231,9 @@
 
         <CCol lg="4">
           <CCard>
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <h6 class="mb-0">
-                <CIcon :icon="cilPuzzle" class="me-2 text-danger" />
+                <CIcon :icon="cilPuzzle" class="me-2" style="color: #ef4444;" />
                 AI Analysis
               </h6>
             </CCardHeader>
@@ -283,9 +283,9 @@
       <CRow>
         <CCol>
           <CCard>
-            <CCardHeader class="border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+            <CCardHeader class="border-bottom d-flex justify-content-between align-items-center">
               <h6 class="mb-0">
-                <CIcon :icon="cilList" class="me-2 text-warning" />
+                <CIcon :icon="cilList" class="me-2" style="color: #f59e0b;" />
                 All Epochs
               </h6>
               <CBadge color="info">{{ epochMetrics.length }} epochs</CBadge>
@@ -540,10 +540,82 @@ onMounted(() => {
 <style scoped>
 .metric-card {
   transition: transform 0.2s;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
 }
 
 .metric-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-outline-primary {
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #6366f1;
+  color: white;
+}
+
+.ccard {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+}
+
+.ccard-header {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%) !important;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.1) !important;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.bg-primary.bg-opacity-10 {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%) !important;
+}
+
+.bg-success.bg-opacity-10 {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.1) 100%) !important;
+}
+
+.bg-info.bg-opacity-10 {
+  background: linear-gradient(135deg, rgba(6, 182, 209, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%) !important;
+}
+
+.bg-warning.bg-opacity-10 {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%) !important;
 }
 
 .text-purple {

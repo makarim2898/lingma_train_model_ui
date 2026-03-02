@@ -14,8 +14,8 @@
           <CCard class="stats-card">
             <CCardBody>
               <div class="d-flex align-items-center">
-                <div class="stat-icon bg-primary bg-opacity-10 rounded-3 p-3 me-3">
-                  <CIcon :icon="cilSpeedometer" size="xl" class="text-primary" />
+                <div class="stat-icon rounded-3 p-3 me-3" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+                  <CIcon :icon="cilSpeedometer" size="xl" style="color: white;" />
                 </div>
                 <div>
                   <div class="text-medium-emphasis small">Active Training</div>
@@ -30,8 +30,8 @@
           <CCard class="stats-card">
             <CCardBody>
               <div class="d-flex align-items-center">
-                <div class="stat-icon bg-success bg-opacity-10 rounded-3 p-3 me-3">
-                  <CIcon :icon="cilCheckCircle" size="xl" class="text-success" />
+                <div class="stat-icon rounded-3 p-3 me-3" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                  <CIcon :icon="cilCheckCircle" size="xl" style="color: white;" />
                 </div>
                 <div>
                   <div class="text-medium-emphasis small">Completed Runs</div>
@@ -46,8 +46,8 @@
           <CCard class="stats-card">
             <CCardBody>
               <div class="d-flex align-items-center">
-                <div class="stat-icon bg-info bg-opacity-10 rounded-3 p-3 me-3">
-                  <CIcon :icon="cilChartLine" size="xl" class="text-info" />
+                <div class="stat-icon rounded-3 p-3 me-3" style="background: linear-gradient(135deg, #06b6d1 0%, #22d3ee 100%);">
+                  <CIcon :icon="cilChartLine" size="xl" style="color: white;" />
                 </div>
                 <div>
                   <div class="text-medium-emphasis small">Avg mAP50</div>
@@ -62,8 +62,8 @@
           <CCard class="stats-card">
             <CCardBody>
               <div class="d-flex align-items-center">
-                <div class="stat-icon bg-warning bg-opacity-10 rounded-3 p-3 me-3">
-                  <CIcon :icon="cilClock" size="xl" class="text-warning" />
+                <div class="stat-icon rounded-3 p-3 me-3" style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);">
+                  <CIcon :icon="cilClock" size="xl" style="color: white;" />
                 </div>
                 <div>
                   <div class="text-medium-emphasis small">Total Training Time</div>
@@ -79,9 +79,9 @@
       <CRow class="g-4 mb-4">
         <CCol lg="6">
           <CCard class="action-card h-100">
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <div class="d-flex align-items-center">
-                <CIcon :icon="cilLightbulb" size="lg" class="me-2 text-primary" />
+                <CIcon :icon="cilLightbulb" size="lg" class="me-2" style="color: #6366f1;" />
                 <span class="fw-semibold">Quick Start</span>
               </div>
             </CCardHeader>
@@ -97,15 +97,15 @@
 
         <CCol lg="6">
           <CCard class="action-card h-100">
-            <CCardHeader class="border-bottom border-secondary border-opacity-25">
+            <CCardHeader class="border-bottom">
               <div class="d-flex align-items-center">
-                <CIcon :icon="cilHistory" size="lg" class="me-2 text-success" />
+                <CIcon :icon="cilHistory" size="lg" class="me-2" style="color: #10b981;" />
                 <span class="fw-semibold">Recent Activity</span>
               </div>
             </CCardHeader>
             <CCardBody>
               <div v-if="recentRuns.length > 0">
-                <div v-for="run in recentRuns" :key="run.id" class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+                <div v-for="run in recentRuns" :key="run.id" class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom" style="border-color: rgba(0,0,0,0.08) !important;">
                   <div>
                     <div class="fw-semibold">{{ run.run_name }}</div>
                     <div class="small text-medium-emphasis">{{ run.model_type }} • {{ formatDate(run.created_at) }}</div>
@@ -200,27 +200,39 @@ onMounted(async () => {
 <style scoped>
 .dashboard-container {
   padding: 2rem 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
+  min-height: 100vh;
 }
 
 .stats-card {
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
 }
 
 .stats-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.15);
 }
 
 .stat-icon {
   min-width: 60px;
   text-align: center;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
 }
 
 .action-card {
   transition: all 0.3s;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
 }
 
 .action-card:hover {
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
 }
 
 @keyframes spin {
@@ -230,5 +242,51 @@ onMounted(async () => {
 
 .animate-spin {
   animation: spin 2s linear infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-outline-primary {
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #6366f1;
+  color: white;
+}
+
+.stats-card .text-primary {
+  color: #ffffff !important;
+  filter: brightness(1.1);
+}
+
+.stats-card .text-success {
+  color: #ffffff !important;
+}
+
+.stats-card .text-info {
+  color: #ffffff !important;
+}
+
+.stats-card .text-warning {
+  color: #ffffff !important;
 }
 </style>

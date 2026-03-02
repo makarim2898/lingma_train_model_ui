@@ -2,7 +2,7 @@
   <CContainer fluid>
     <CRow class="mb-4">
       <CCol>
-        <router-link to="/" class="btn btn-sm btn-outline-secondary me-2">
+        <router-link to="/" class="btn btn-sm btn-outline-primary me-2">
           <CIcon :icon="cilArrowLeft" class="me-1" />
           Back
         </router-link>
@@ -13,9 +13,9 @@
     <CRow>
       <CCol lg="8">
         <CCard>
-          <CCardHeader class="border-bottom border-secondary border-opacity-25">
+          <CCardHeader class="border-bottom">
             <h5 class="mb-0">
-              <CIcon :icon="cilSettings" class="me-2 text-primary" />
+              <CIcon :icon="cilSettings" class="me-2" style="color: #6366f1;" />
               Training Configuration
             </h5>
           </CCardHeader>
@@ -23,7 +23,7 @@
             <CForm @submit.prevent="handleSubmit">
               <!-- Step 1: Dataset -->
               <div class="mb-4">
-                <h6 class="text-primary mb-3">Step 1: Dataset Configuration</h6>
+                <h6 class="mb-3" style="color: #6366f1;">Step 1: Dataset Configuration</h6>
                 
                 <div class="mb-2">
                   <span class="fw-semibold">Dataset YAML</span>
@@ -50,7 +50,7 @@ names: ['class1', 'class2', 'class3']"
 
               <!-- Step 2: Required Parameters -->
               <div class="mb-4">
-                <h6 class="text-primary mb-3">Step 2: Required Parameters</h6>
+                <h6 class="mb-3" style="color: #6366f1;">Step 2: Required Parameters</h6>
                 
                 <CRow class="g-3">
                   <CCol md="6">
@@ -124,7 +124,7 @@ names: ['class1', 'class2', 'class3']"
 
               <!-- Step 3: Optional Hyperparameters -->
               <div class="mb-4">
-                <h6 class="text-primary mb-3">
+                <h6 class="mb-3" style="color: #6366f1;">
                   <span>Step 3: Optional Hyperparameters</span>
                   <CBadge color="info" class="ms-2">Leave empty for defaults</CBadge>
                 </h6>
@@ -225,9 +225,9 @@ names: ['class1', 'class2', 'class3']"
       <!-- Preview Panel -->
       <CCol lg="4">
         <CCard class="sticky-top" style="top: 2rem;">
-          <CCardHeader class="border-bottom border-secondary border-opacity-25">
+          <CCardHeader class="border-bottom">
             <h6 class="mb-0">
-              <CIcon :icon="cilYen" class="me-2 text-info" />
+              <CIcon :icon="cilYen" class="me-2" style="color: #06b6d1;" />
               Configuration Preview
             </h6>
           </CCardHeader>
@@ -524,5 +524,63 @@ async function handleSubmit() {
 
 .animate-spin {
   animation: spin 2s linear infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-outline-primary {
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #6366f1;
+  color: white;
+}
+
+.ccard {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+}
+
+.ccard-header {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%) !important;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.1) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-color: #ef4444;
+  color: #991b1b;
 }
 </style>

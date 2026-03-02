@@ -94,4 +94,21 @@ const trainingStore = useTrainingStore()
   display: flex;
   align-items: center;
 }
+
+.cheader {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%) !important;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.1) !important;
+}
+
+.cbody {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
+}
+
+.cfooter {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%) !important;
+}
+
+.badge {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
 </style>
